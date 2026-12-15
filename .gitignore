@@ -1,0 +1,13 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers sensibles (mot de passe MySQL, clés d'API)
+.env
+
+# Document personnel de travail (énoncé du prof)
+projet-final-enonce.pdf
+
+# Fichiers temporaires de Word
+~$*

@@ -1,0 +1,53 @@
+// Schéma de la base bazar_b2b — à coller dans dbdiagram.io
+
+Table categories {
+  id_categorie int [pk, increment]
+  nom varchar(60) [not null, unique]
+  univers varchar(40) [not null]
+}
+
+Table produits {
+  id_produit int [pk, increment]
+  reference varchar(20) [not null, unique]
+  nom varchar(120) [not null]
+  id_categorie int [not null, ref: > categories.id_categorie]
+  prix_unitaire_ht decimal(8,2) [not null]
+  taille_lot int [not null, note: 'unités par lot']
+  date_creation date [not null]
+  actif boolean [not null, default: true]
+}
+
+Table clients {
+  id_client int [pk, increment]
+  raison_sociale varchar(120) [not null]
+  siret char(14) [not null, unique]
+  nom_contact varchar(80) [not null]
+  email varchar(150) [not null, unique]
+  type_magasin varchar(30) [not null]
+  ville varchar(60) [not null]
+  code_postal char(5) [not null]
+  date_inscription date [not null]
+  statut_compte varchar(15) [not null, default: 'a_traiter', note: 'a_traiter, verifie, refuse']
+  source_inscription varchar(25) [not null]
+  abonne_newsletter boolean [not null, default: false]
+}
+
+Table commandes {
+  id_commande int [pk, increment]
+  id_client int [not null, ref: > clients.id_client]
+  date_commande date [not null]
+  statut varchar(15) [not null, note: 'devis_envoye, confirmee, expediee, livree, annulee']
+  mode_paiement varchar(10) [not null, note: 'virement, lcr, carte']
+}
+
+// Table de liaison : relation plusieurs à plusieurs commandes <-> produits
+Table lignes_commande {
+  id_commande int [not null, ref: > commandes.id_commande]
+  id_produit int [not null, ref: > produits.id_produit]
+  quantite int [not null, note: 'en unités']
+  prix_unitaire_ht decimal(8,2) [not null]
+
+  indexes {
+    (id_commande, id_produit) [pk]
+  }
+}
