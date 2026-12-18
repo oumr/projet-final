@@ -359,6 +359,18 @@ Le tableau de bord (`src/dashboard.py`) contient :
 Le segment « À risque » pèse presque autant que les « Champions » (179 688 €) : 40 % du
 chiffre d'affaires historique vient de clients qui sont en train de partir.
 
+### Avec un filtre : les grandes surfaces
+
+Quand on choisit « grande_surface » dans le filtre, le callback met à jour toute la page :
+les KPI, les deux graphiques et la liste.
+
+![Tableau de bord filtré sur les grandes surfaces](docs/dashboard_filtre.png)
+
+Sur les 10 grandes surfaces clientes, **3 sont à relancer**, et elles représentent **36 302 €,
+soit 47 % du chiffre d'affaires** de ce type de magasin (contre 40 % pour l'ensemble des clients).
+Les grandes surfaces sont peu nombreuses mais passent de grosses commandes : en perdre une
+coûte cher. Ce sont donc les premiers appels à passer.
+
 ---
 
 ## 9. Les limites de l'analyse
@@ -411,7 +423,8 @@ projet-final/
 └── docs/
     ├── schema.dbml         le code du schéma dbdiagram
     ├── schema.png          la capture du schéma
-    ├── dashboard.png       la capture du tableau de bord
+    ├── dashboard.png       la capture du tableau de bord (sans filtre)
+    ├── dashboard_filtre.png   la capture avec le filtre « grande_surface »
     └── cours-donnees-et-tableau-de-bord.docx   notes d'explication des données
 ```
 

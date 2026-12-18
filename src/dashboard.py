@@ -223,6 +223,8 @@ def mettre_a_jour(type_magasin_choisi, region_choisie):
         marker_color=ORANGE,
         hovertemplate="<b>%{y}</b><br>%{x} clients à relancer<extra></extra>",
     )
+    # Un nombre de clients est toujours entier : graduations de 1 en 1 (pas de 0,5 client)
+    graphique_regions.update_xaxes(dtick=1)
 
     # Réglages communs aux deux graphiques : fond blanc, pas de légende
     # (les noms sont déjà écrits sur l'axe), grille discrète
