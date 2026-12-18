@@ -1,0 +1,86 @@
+/* style.css : la mise en forme du tableau de bord.
+   Dash charge automatiquement les fichiers du dossier assets/. */
+
+body {
+    margin: 0;
+    background-color: #f7f7f7;
+    font-family: Arial, sans-serif;
+    color: #191919;
+}
+
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h1 {
+    margin-bottom: 4px;
+}
+
+h2 {
+    margin-top: 32px;
+    margin-bottom: 4px;
+}
+
+.sous-titre {
+    color: #666666;
+    margin-top: 0;
+}
+
+/* Les filtres : sur une ligne, au-dessus du reste */
+.filtres {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.filtres label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Les cartes KPI : 4 côte à côte */
+.ligne-kpi {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.carte-kpi {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-titre {
+    font-size: 14px;
+    color: #666666;
+}
+
+.kpi-valeur {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+.kpi-detail {
+    font-size: 13px;
+    color: #666666;
+}
+
+/* Les deux graphiques côte à côte */
+.ligne-graphiques {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ligne-graphiques > div {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
